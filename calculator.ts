@@ -4,12 +4,19 @@
 // expected return
 // duration
 
-function calculateInvestment(data) {} // => result[]
+type InvestmentData = {
+  initialAmount: number;
+  annualContribution: number;
+  expectedReturn: number;
+  duration: number;
+};
 
-function printResults(results) {
+function calculateInvestment(data: InvestmentData) {} // => result[]
+
+function printResults() {
   // output the result data
 }
 
-const results = calculateInvestment(...)
+const results = calculateInvestment(...);
 
-printResults(results)
+printResults(results);
