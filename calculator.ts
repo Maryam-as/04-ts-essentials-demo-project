@@ -20,20 +20,19 @@ type InvestmentResult = {
 
 type CalculationResult = InvestmentResult[] | string;
 
-
 function calculateInvestment(data: InvestmentData): CalculationResult {
-  const {initialAmount, annualContribution, expectedReturn, duration} = data;
+  const { initialAmount, annualContribution, expectedReturn, duration } = data;
 
-  if (initialAmount < 0 ) {
-    return 'Initial investment amount must be at least zero.';
+  if (initialAmount < 0) {
+    return "Initial investment amount must be at least zero.";
   }
 
   if (duration <= 0) {
-    return 'No valid amount of years provided. The duration must be greater than zero.';
+    return "No valid amount of years provided. The duration must be greater than zero.";
   }
 
   if (expectedReturn < 0) {
-    return 'Expected return must be at least zero.';
+    return "Expected return must be at least zero.";
   }
 
   let total = initialAmount;
@@ -53,27 +52,40 @@ function calculateInvestment(data: InvestmentData): CalculationResult {
       totalAmount: total,
       totalContributions,
       totalInterestEarned,
-    })
+    });
   }
 
   return annualResults;
 } // => result[]
 
 function printResults(results: CalculationResult) {
-  if (typeof results === 'string') {
+  if (typeof results === "string") {
     console.log(results);
     return;
-  } 
-  
+  }
+
   for (const yearEndResult of results) {
-   console.log(yearEndResult.year);
-   console.log(`Total: ${yearEndResult.totalAmount.toFixed(0)}`);
-   console.log(`Total Contributions: ${yearEndResult.totalContributions.toFixed(0)}`);
-   console.log(`Total Interest Earned: ${yearEndResult.totalInterestEarned.toFixed(0)}`);
-   console.log('-------------------------------------------------------------------------------')
+    console.log(yearEndResult.year);
+    console.log(`Total: ${yearEndResult.totalAmount.toFixed(0)}`);
+    console.log(
+      `Total Contributions: ${yearEndResult.totalContributions.toFixed(0)}`
+    );
+    console.log(
+      `Total Interest Earned: ${yearEndResult.totalInterestEarned.toFixed(0)}`
+    );
+    console.log(
+      "-------------------------------------------------------------------------------"
+    );
   }
 }
 
-const results = calculateInvestment(...);
+const investmentData: InvestmentData = {
+  initialAmount: 5000,
+  annualContribution: 500,
+  expectedReturn: 0.08,
+  duration: 10,
+};
+
+const results = calculateInvestment(investmentData);
 
 printResults(results);
