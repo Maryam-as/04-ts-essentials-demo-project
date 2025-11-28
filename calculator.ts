@@ -59,8 +59,19 @@ function calculateInvestment(data: InvestmentData): CalculationResult {
   return annualResults;
 } // => result[]
 
-function printResults() {
-  // output the result data
+function printResults(results: CalculationResult) {
+  if (typeof results === 'string') {
+    console.log(results);
+    return;
+  } 
+  
+  for (const yearEndResult of results) {
+   console.log(yearEndResult.year);
+   console.log(`Total: ${yearEndResult.totalAmount.toFixed(0)}`);
+   console.log(`Total Contributions: ${yearEndResult.totalContributions.toFixed(0)}`);
+   console.log(`Total Interest Earned: ${yearEndResult.totalInterestEarned.toFixed(0)}`);
+   console.log('-------------------------------------------------------------------------------')
+  }
 }
 
 const results = calculateInvestment(...);
